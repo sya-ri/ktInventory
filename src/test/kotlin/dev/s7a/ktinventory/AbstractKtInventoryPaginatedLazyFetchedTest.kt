@@ -63,6 +63,7 @@ class AbstractKtInventoryPaginatedLazyFetchedTest {
         assertNull(player.openInventory.topInventory.getItem(0))
         assertNull(player.openInventory.topInventory.getItem(2))
 
+        server.scheduler.performOneTick()
         assertTrue(fetchStarted.await(5, TimeUnit.SECONDS))
         assertNotSame(Thread.currentThread(), inventory.fetchThread)
         finishFetch.countDown()
