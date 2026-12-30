@@ -1,7 +1,5 @@
-import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import dev.s7a.gradle.minecraft.server.tasks.LaunchMinecraftServerTask
 import dev.s7a.gradle.minecraft.server.tasks.LaunchMinecraftServerTask.JarUrl
-import net.minecrell.pluginyml.bukkit.BukkitPluginDescription
 
 plugins {
     alias(libs.plugins.pluginYml.bukkit)
@@ -14,7 +12,7 @@ dependencies {
     implementation(project(":"))
 }
 
-configure<BukkitPluginDescription> {
+bukkit {
     main = "dev.s7a.ktinventory.example.ExamplePlugin"
     author = "sya_ri"
     version = rootProject.version.toString()
@@ -22,10 +20,6 @@ configure<BukkitPluginDescription> {
     commands {
         register("example")
     }
-}
-
-tasks.getting(ShadowJar::class) {
-    configurations = listOf(project.configurations.getByName("implementation"))
 }
 
 listOf(
