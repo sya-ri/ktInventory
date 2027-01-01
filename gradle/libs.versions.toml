@@ -11,7 +11,7 @@ kover = "0.9.11"
 
 # Libraries
 paper = "1.16.5-R0.1-SNAPSHOT"
-paper-mockbukkit = "26.3.build.278-stable"
+paper-mockbukkit = "26.3.build.279-stable"
 junit = "6.1.3"
 mockbukkit = "4.134.1"
 
